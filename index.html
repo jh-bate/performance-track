@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Sprint Log</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237cc4e8'/%3E%3Cpath d='M0 13h32' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M0 22h32' stroke='%23d8232a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f1f5f8;--ink:#152230;--soft:#566676;--line:#d5dee6;--cote:#7cc4e8;--black:#000;--red:#d8232a;--act:#1b5fae;--act-ink:#fff;--warn:#8a4b00;--warnbg:#fff3df;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--head:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141b22;--panel:#1d2731;--ink:#edf2f6;--soft:#a3b2bf;--line:#33424f;--cote:#4e9cc4;--black:#000;--red:#e0454b;--act:#7db7f2;--act-ink:#0c1a28;--warn:#ffcf8a;--warnbg:#3a2c14;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline;padding-top:16px;padding-bottom:12px}
+.top h1{font:700 26px/1.1 var(--head);margin:0}
+.track{height:20px;background:var(--cote);position:relative}
+.track::before,.track::after{content:"";position:absolute;left:0;right:0;height:3px}
+.track::before{top:20px;background:var(--bg);height:5px}.track::after{top:25px;background:var(--red);box-shadow:0 -8px 0 var(--black)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:4px;font-weight:500}
+nav a[aria-current]{color:var(--ink);background:var(--panel)}
+main.wrap{padding:48px 20px 80px}
+h2{font:700 30px/1.15 var(--head);margin:0 0 6px}h3{font:600 20px/1.25 var(--head);margin:36px 0 10px}
+p{margin:0 0 12px;max-width:72ch}.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--act)}
+button,.btn{font:500 15px/1.2 Barlow,system-ui,sans-serif;padding:10px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-block}
+button.main,.btn.main{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+button:hover,.btn:hover{border-color:var(--act)}button.quiet{border-color:transparent;background:none;color:var(--act);padding:8px 6px}
+:focus-visible{outline:3px solid var(--cote);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 9px;max-width:100%}
+input[type=number]{width:84px}.gear input{width:72px}label.f input[data-e=note]{width:100%}textarea{width:100%;min-height:92px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin:0 6px 0 0}input[type=range]{padding:0;width:min(320px,100%)}
+label.f{display:grid;gap:3px;font-size:14px;color:var(--soft);min-width:0}label.f>*{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}.row.mid{align-items:center}
+.drop{border:2px dashed var(--line);border-radius:6px;padding:26px 24px;margin:18px 0 8px;background:var(--panel)}
+.drop.over{border-color:var(--act)}.drop h3{margin:0 0 4px}
+.note{background:var(--panel);padding:12px 16px;border-radius:4px;margin:14px 0}.note.warn{background:var(--warnbg);color:var(--warn)}.note p:last-child{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--soft);text-align:left;font-size:14px;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}td.n,th.n{text-align:right;white-space:nowrap}
+tr.sel td{background:var(--panel)}tr.pick{cursor:pointer}
+.figs{display:flex;flex-wrap:wrap;gap:14px 36px;margin:14px 0 18px}.figs div{min-width:86px}.figs b{display:block;font:600 27px/1.15 var(--head);font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:var(--soft)}
+.chart{position:relative;margin:6px 0 14px}.chart>svg{display:block;width:100%;touch-action:pan-y}.chart text{fill:var(--soft);font:13px Barlow,system-ui,sans-serif}
+.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 10px;border-radius:4px;white-space:nowrap;display:none;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:4px 0}.legend i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}h2{font-size:26px}}
+.eff{border-top:1px solid var(--line);padding:20px 0 4px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;max-width:92vw;display:none;z-index:9}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Track Sprint Log</h1><nav id="nav" aria-label="Main"></nav></div><div class="track" aria-hidden="true"></div></header>
+<main class="wrap" id="view"></main>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ---------- FIT decoding (only the messages this app needs) ---------- */
+const FIT_EPOCH = 631065600;
+const BT = {0:[1,'u'],1:[1,'s'],2:[1,'u'],3:[2,'s'],4:[2,'u'],5:[4,'s'],6:[4,'u'],7:[1,'str'],8:[4,'f'],9:[8,'f'],10:[1,'z'],11:[2,'z'],12:[4,'z'],13:[1,'u']};
+function readVal(dv, o, size, bt, le) {
+  const b = BT[bt & 31]; if (!b || b[1] === 'str' || size < b[0]) return null;
+  const [n, k] = b;
+  if (k === 'f') { const v = n === 4 ? dv.getFloat32(o, le) : dv.getFloat64(o, le); return isFinite(v) ? v : null; }
+  if (k === 's') { const v = n === 1 ? dv.getInt8(o) : n === 2 ? dv.getInt16(o, le) : dv.getInt32(o, le); return v === 2 ** (8 * n - 1) - 1 ? null : v; }
+  const v = n === 1 ? dv.getUint8(o) : n === 2 ? dv.getUint16(o, le) : dv.getUint32(o, le);
+  return k === 'z' ? (v === 0 ? null : v) : (v === 2 ** (8 * n) - 1 ? null : v);
+}
+function parseFit(buf) {
+  const dv = new DataView(buf);
+  if (buf.byteLength < 14 || dv.getUint32(8, false) !== 0x2E464954) throw new Error('This is not a FIT file.');
+  const hs = dv.getUint8(0), end = Math.min(hs + dv.getUint32(4, true), buf.byteLength);
+  const want = new Set([0, 18, 20]), defs = {}, out = { records: [], sessions: [], fileId: {} };
+  let o = hs, lastTs = 0;
+  try {
+    while (o < end) {
+      const h = dv.getUint8(o++); let local, ts = null;
+      if (h & 0x80) { local = (h >> 5) & 3; const off = h & 31; lastTs += (off - (lastTs & 31) + 32) & 31; ts = lastTs; }
+      else {
+        local = h & 15;
+        if (h & 0x40) {
+          const le = dv.getUint8(o + 1) === 0, g = dv.getUint16(o + 2, le), n = dv.getUint8(o + 4); o += 5;
+          const f = []; let size = 0;
+          for (let i = 0; i < n; i++, o += 3) { const s = dv.getUint8(o + 1); f.push([dv.getUint8(o), s, dv.getUint8(o + 2), size]); size += s; }
+          if (h & 0x20) { const m = dv.getUint8(o++); for (let i = 0; i < m; i++, o += 3) size += dv.getUint8(o + 1); }
+          defs[local] = { le, g, f, size }; continue;
+        }
+      }
+      const d = defs[local]; if (!d) throw new Error('This FIT file is damaged.');
+      if (o + d.size > end) break;
+      const m = {};
+      for (const [num, s, bt, off] of d.f) if (num === 253 || want.has(d.g)) m[num] = readVal(dv, o + off, s, bt, d.le);
+      o += d.size;
+      if (m[253] != null) lastTs = m[253]; else if (ts != null) m[253] = ts;
+      if (d.g === 0) out.fileId = m; else if (d.g === 18) out.sessions.push(m); else if (d.g === 20 && m[253] != null) out.records.push(m);
+    }
+  } catch (e) { if (!out.records.length) throw e; /* truncated file: keep what was read */ }
+  return out;
+}
+function fitToSession(buf, name) {
+  const f = parseFit(buf);
+  if (f.fileId[0] != null && f.fileId[0] !== 4) return { skip: 'not an activity' };
+  const ses = f.sessions[0] || {};
+  if (ses[5] != null && ![0, 2, 21].includes(ses[5])) return { skip: 'not a ride' };
+  f.records.sort((a, b) => a[253] - b[253]);
+  const r = f.records.filter((x, i, a) => !i || x[253] !== a[i - 1][253]);
+  if (r.length < 10) return { skip: 'no recorded data' };
+  const t0 = r[0][253], num = x => x == null ? null : x;
+  const s = {
+    t: r.map(x => x[253] - t0),
+    v: r.map(x => { const v = x[73] ?? x[6]; return v == null ? null : +(v * 0.0036).toFixed(2); }),
+    d: r.map(x => x[5] == null ? null : x[5] / 100),
+    c: r.map(x => x[4] == null ? null : x[4] + (x[53] || 0) / 128),
+    p: r.map(x => num(x[7])), h: r.map(x => num(x[3]))
+  };
+  for (const k of 'vdcph') if (!s[k].some(x => x)) s[k] = null;
+  if (!s.v && !s.c && !s.p) return { skip: 'no speed, cadence or power' };
+  const start = (t0 + FIT_EPOCH) * 1000, sub = ses[6];
+  return { id: 's' + (t0 + FIT_EPOCH), start, file: name, place: [5, 6, 58].includes(sub) ? 'trainer' : 'track', gps: r.some(x => x[0] != null), s };
+}
+
+/* ---------- zip (Garmin's "Export Original" is a zip) ---------- */
+async function inflate(u8, fmt) {
+  return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer());
+}
+async function* fitFiles(name, u8) {
+  const low = name.toLowerCase();
+  if (low.endsWith('.gz')) { yield* fitFiles(name.slice(0, -3), await inflate(u8, 'gzip')); return; }
+  if (!(u8[0] === 0x50 && u8[1] === 0x4b)) { yield [name, u8]; return; }
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('This zip file is damaged.');
+  let n = dv.getUint16(e + 10, true), o = dv.getUint32(e + 16, true);
+  while (n-- > 0 && dv.getUint32(o, true) === 0x02014b50) {
+    const method = dv.getUint16(o + 10, true), cs = dv.getUint32(o + 20, true), nl = dv.getUint16(o + 28, true),
+      xl = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lo = dv.getUint32(o + 42, true);
+    const fn = new TextDecoder().decode(u8.subarray(o + 46, o + 46 + nl)); o += 46 + nl + xl + cl;
+    if (!/\.(fit|zip|gz)$/i.test(fn)) continue;
+    const st = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u8.slice(st, st + cs);
+    yield* fitFiles(fn.split('/').pop(), method === 8 ? await inflate(raw, 'deflate-raw') : raw);
+  }
+}
+
+/* ---------- gearing ---------- */
+const ratioOf = e => e.ring > 0 && e.cog > 0 ? e.ring / e.cog : null;
+const kmh = (rpm, ratio, circ) => rpm * ratio * circ * 60 / 1e6;           // circ in mm
+const rollout = (ratio, circ) => ratio * circ / 1000;                       // metres per pedal turn
+const inches = (ratio, circ) => ratio * circ / Math.PI / 25.4;
+
+/* ---------- finding efforts ---------- */
+const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
+const defaultSignal = x => x.place === 'trainer' ? (x.s.p ? 'p' : x.s.c ? 'c' : 'v') : (x.s.v ? 'v' : x.s.c ? 'c' : 'p');
+function autoThreshold(x, sig) {
+  const a = x.s[sig].map(v => v || 0), floor = { v: 10, c: 20, p: 20 }[sig];
+  const med = median(a.filter(v => v > floor)); let top = 0;
+  for (let i = 1; i < a.length - 1; i++) top = Math.max(top, median([a[i - 1], a[i], a[i + 1]]));
+  return Math.round(med + 0.5 * (top - med));
+}
+const MAX_EFFORT = 90;
+function detect(x, sig, thr) {
+  const t = x.s.t, a = x.s[sig].map(v => v || 0), n = a.length, reg = [], eps = { v: .3, c: 1, p: 10 }[sig];
+  const cont = i => t[i] - t[i - 1] <= 5;
+  for (let i = 0; i < n; i++) if (a[i] >= thr) {
+    let j = i, k = i;
+    while (k + 1 < n && cont(k + 1) && t[k + 1] - t[j] <= 4) { k++; if (a[k] >= thr) j = k; }
+    reg.push([i, j]); i = j;
+  }
+  const back = i => { const s = i; while (i > 0 && cont(i) && t[s] - t[i] < 30 && a[i] > 0 && (a[i] > thr * .92 || Math.min(a[i - 1], i > 1 ? a[i - 2] : 1e9) < a[i] - eps)) i--; return i; };
+  let out = reg.map(([i, j]) => [back(i), Math.min(n - 1, j + 1)]);
+  // Standing starts often peak below a flying-effort threshold, so look for them separately.
+  if (sig === 'v') for (let i = 0; i < n - 3; i++) if (a[i] < 3 && a[i + 1] >= 3) {
+    let k = i; while (k + 1 < n && t[k + 1] - t[i] <= 9 && a[k] < 32) k++;
+    if (a[k] < 32) continue;
+    let pk = k; while (k + 1 < n && cont(k + 1) && t[k] - t[i] < MAX_EFFORT && a[k + 1] > a[pk] * .85) { k++; if (a[k] > a[pk]) pk = k; }
+    const hit = out.filter(([p, q]) => p <= k && q >= i); // same effort found both ways: keep the full ride from standstill
+    out = out.filter(z => !hit.includes(z)); out.push([i, Math.max(k, ...hit.map(z => z[1]))]);
+  }
+  out = out.filter(([i, j]) => t[j] - t[i] >= 4).sort((p, q) => p[0] - q[0]);
+  const keep = out.filter(([i, j]) => t[j] - t[i] <= MAX_EFFORT + 30);
+  return { efforts: keep.map(([i, j]) => ({ t0: t[i], t1: t[j] })), tooLong: out.length - keep.length };
+}
+function guessType(x, e, types) {
+  const near = (kinds, key, q) => (types.filter(y => kinds.includes(y.kind) && y[key]).sort((a, b) => Math.abs(a[key] - q) - Math.abs(b[key] - q))[0] || types[types.length - 1]).id;
+  const len = e.t1 - e.t0;
+  if (x.place === 'trainer') return near(len >= 26 ? ['prog'] : ['power'], 'secs', len);
+  if (!x.s.v) return 'other';
+  const { t, v } = x.s; let m = 99, d = 0;
+  for (let i = 0; i < t.length; i++) if (t[i] >= e.t0 - 1 && t[i] <= e.t1) { if (t[i] <= e.t0 + 2) m = Math.min(m, v[i] || 0); d += (v[i] || 0) / 3.6; }
+  return m < 8 ? near(['stand'], 'dist', d) : near(['fly'], 'dist', 200);
+}
+
+/* ---------- measuring an effort ---------- */
+function lerpAt(X, Y, x) { // Y at x, X ascending
+  if (x <= X[0]) return Y[0]; const n = X.length; if (x >= X[n - 1]) return Y[n - 1];
+  let a = 0, b = n - 1; while (b - a > 1) { const m = (a + b) >> 1; X[m] <= x ? a = m : b = m; }
+  return X[b] === X[a] ? Y[b] : Y[a] + (Y[b] - Y[a]) * (x - X[a]) / (X[b] - X[a]);
+}
+function bestMean(T, Y, w) { // best average over w seconds, holding each sample for its interval
+  let best = null; const n = T.length;
+  for (let i = 0; i < n; i++) {
+    let sum = 0, tt = 0;
+    for (let j = i; j < n && tt < w; j++) { const dt = Math.min(j + 1 < n ? T[j + 1] - T[j] : 1, w - tt, 3); sum += (Y[j] || 0) * dt; tt += dt; }
+    if (tt >= w - 1e-9) best = Math.max(best ?? 0, sum / w);
+  }
+  return best;
+}
+function slice(x, e, circ, pad0, pad1) {
+  const { t } = x.s; let i = t.findIndex(v => v >= e.t0), j = i;
+  if (i < 0) return null;
+  while (j + 1 < t.length && t[j + 1] <= e.t1) j++;
+  while (i > 0 && e.t0 - t[i - 1] <= pad0 && t[i] - t[i - 1] <= 5) i--;
+  while (j + 1 < t.length && t[j + 1] - e.t1 <= pad1 && t[j + 1] - t[j] <= 5) j++;
+  if (j - i < 2) return null;
+  const cut = k => x.s[k] ? x.s[k].slice(i, j + 1) : null, T = cut('t'), C = cut('c'), ratio = ratioOf(e);
+  let V = cut('v'), derived = false;
+  if (x.speedSource === 'cadence') { V = C && ratio ? C.map(c => c == null ? null : kmh(c, ratio, circ)) : null; derived = true; }
+  if (V && !V.some(v => v)) V = null;
+  let D = null;
+  if (V) {
+    const vv = V.slice(); for (let k = 0; k < vv.length; k++) if (vv[k] == null) vv[k] = k ? vv[k - 1] : 0;
+    V = vv; D = [0]; for (let k = 1; k < T.length; k++) D[k] = D[k - 1] + (V[k] + V[k - 1]) / 7.2 * (T[k] - T[k - 1]);
+    const dd = cut('d');
+    if (!derived && dd && dd.every(q => q != null)) { // the sensor's own distance is better, if it agrees with speed
+      const tot = dd[dd.length - 1] - dd[0];
+      if (dd.every((q, k) => !k || q >= dd[k - 1]) && Math.abs(tot - D[D.length - 1]) < .06 * tot + 3) D = dd.map(q => q - dd[0]);
+    }
+  }
+  let gap = 0; for (let k = 1; k < T.length; k++) gap = Math.max(gap, T[k] - T[k - 1]);
+  return { T, V, D, C, P: x.powerOff ? null : cut('p'), gap };
+}
+function launch({ T, V }) { // when the rider jumps: carry the early part of the rise back to the speed before it
+  let pk = 0; V.forEach((v, i) => { if (v > V[pk]) pk = i; });
+  const lo = Math.min(...V.slice(0, pk + 1)), up = V[pk] - lo; if (up < 3) return T[0];
+  const cross = f => { const y = lo + f * up; let i = pk; while (i > 0 && V[i - 1] > y) i--; return i ? T[i - 1] + (T[i] - T[i - 1]) * Math.max(0, y - V[i - 1]) / (V[i] - V[i - 1]) : T[0]; };
+  const a = cross(.15), b = cross(.5); return Math.max(T[0], a - (b - a) * .15 / .35);
+}
+function measure(x, e, type, circ) {
+  const m = { warn: [] }, q = slice(x, e, circ, 0, 0); if (!q) return m;
+  const mx = a => { const b = (a || []).filter(v => v != null); return b.length ? Math.max(...b) : null; };
+  m.dur = e.t1 - e.t0; m.vmax = mx(q.V); m.cmax = mx(q.C); m.pmax = mx(q.P);
+  if (q.P) {
+    for (const w of [5, 10, 15, 30]) m['p' + w] = bestMean(q.T, q.P, w);
+    if (q.C) { const tq = q.P.map((p, i) => q.C[i] > 20 ? p * 60 / (2 * Math.PI * q.C[i]) : null); m.torque = mx(tq); }
+  }
+  if (type.secs) { // hardest stretch of the set length, looking a little either side of the detected effort
+    const w = slice(x, e, circ, 12, 5), L = type.secs, Y = w.P || w.C || w.V;
+    if (Y && w.T[w.T.length - 1] - w.T[0] + 1 >= L) {
+      let b = -1, ta = 0; const mean = (Z, a, z) => { let s = 0, k = 0; w.T.forEach((t, i) => { if (t >= a && t < z && Z[i] != null) { s += Z[i]; k++; } }); return k ? s / k : null; };
+      for (const t of w.T) if (t + L <= w.T[w.T.length - 1] + 1) { const v = mean(Y, t, t + L); if (v > b + 1e-9) { b = v; ta = t; } }
+      m.from = ta; m.to = ta + L; m.cavg = w.C && mean(w.C, ta, ta + L); m.avgp = w.P && mean(w.P, ta, ta + L);
+      const k = L / 3; if (w.C) { m.c1 = mean(w.C, ta, ta + k); m.c3 = mean(w.C, ta + L - k, ta + L); }
+      if (w.P) { m.pw1 = mean(w.P, ta, ta + k); m.pw3 = mean(w.P, ta + L - k, ta + L); if (m.pw1) m.build = 100 * (m.pw3 / m.pw1 - 1);
+        let pk = -1; w.T.forEach((t, i) => { if (t >= ta && t < ta + L && w.P[i] > pk) { pk = w.P[i]; m.ttp = t - ta; } }); }
+      m.curve = w.T.map((t, i) => ({ t: t - ta, v: w.V && w.V[i], c: w.C && w.C[i], p: w.P && w.P[i] }));
+    } else m.warn.push(`This effort is shorter than ${L} s. Move its start or end, or change the type.`);
+  }
+  if (x.s.v && q.C && x.place === 'track') { // what the wheel and the cranks say the gear was
+    const raw = slice({ ...x, speedSource: null }, e, circ, 0, 0), r = [];
+    if (raw.V) raw.T.forEach((_, i) => { if (raw.C[i] > 50 && raw.V[i] > 15) r.push(raw.V[i] / kmh(raw.C[i], 1, circ)); });
+    if (r.length > 3) m.implied = median(r);
+    if (m.implied && ratioOf(e) && Math.abs(m.implied / ratioOf(e) - 1) > .035)
+      m.warn.push(`Speed and cadence point to a ratio of ${m.implied.toFixed(2)}, but ${e.ring}×${e.cog} is ${ratioOf(e).toFixed(2)}. Check the gear and the wheel size.`);
+  }
+  if (!q.V) { if (type.dist) m.warn.push(x.speedSource === 'cadence' ? 'Enter the gear to work out speed from cadence.' : 'No speed was recorded.'); return m; }
+  if (type.kind === 'fly' || JUMP(type.kind)) {
+    const jump = JUMP(type.kind), w = slice(x, e, circ, 5, jump ? 12 : 5), L = type.dist, end = w.D[w.D.length - 1];
+    if (end < L) { m.warn.push(`This effort covers ${Math.round(end)} m, so there is no full ${L} m to time.`); return m; }
+    let bt = 1e9, bd = 0;
+    if (jump) { bd = lerpAt(w.T, w.D, launch(q)); if (end - bd < L) { m.warn.push(`Only ${Math.round(end - bd)} m were ridden from the jump, so there is no full ${L} m to time.`); return m; } }
+    else for (let d = 0; d <= end - L; d += .5) { const dt = lerpAt(w.D, w.T, d + L) - lerpAt(w.D, w.T, d); if (dt < bt - 1e-9) { bt = dt; bd = d; } }
+    const d0 = Math.max(0, Math.min(end - L, bd + (e.shift || 0))), ta = lerpAt(w.D, w.T, d0), tb = lerpAt(w.D, w.T, d0 + L);
+    m.est = tb - ta; m.from = ta; m.to = tb; m.d0 = d0;
+    m.vin = lerpAt(w.T, w.V, ta); m.vout = lerpAt(w.T, w.V, tb);
+    let pv = m.vin, pd = 0; w.T.forEach((t, i) => { if (t >= ta && t <= tb && w.V[i] > pv) { pv = w.V[i]; pd = w.D[i] - d0; } });
+    if (m.vout > pv) { pv = m.vout; pd = L; }
+    m.vpeak = pv; m.peakAt = pd; m.fade = 100 * (pv - m.vout) / pv; m.gain = pv - m.vin; m.tpeak = lerpAt(w.D, w.T, d0 + pd) - ta;
+    m.curve = w.D.map((d, i) => ({ d: d - d0, t: w.T[i] - ta, v: w.V[i], c: w.C && w.C[i], p: w.P && w.P[i] }));
+    if (w.gap > 1.5) m.warn.push('The device skipped seconds here. Set Garmin data recording to Every Second for a better estimate.');
+  } else if (type.kind === 'stand') {
+    const w = slice(x, e, circ, 3, 5), L = type.dist, { T, V, D } = w;
+    let i = 0, lim = T.findIndex(t => t >= e.t0 + 4); if (lim < 0) lim = T.length - 1;
+    for (let k = 0; k <= lim; k++) if (V[k] < 2) i = k; // last still sample
+    if (V[i] >= 8) m.warn.push('The recording starts after you were already moving (often auto pause). The time will read too short.');
+    let ts = T[i], ds = D[i];
+    if (V[i] < 2 && V[i + 1] > 0 && V[i + 2] > V[i + 1]) { // carry the first acceleration back to zero
+      const a = (V[i + 2] - V[i + 1]) / (T[i + 2] - T[i + 1]); ts = Math.max(T[i], Math.min(T[i + 1], T[i + 1] - V[i + 1] / a));
+    }
+    const end = D[D.length - 1] - ds; m.from = ts;
+    m.curve = D.map((d, k) => ({ d: d - ds, t: T[k] - ts, v: V[k], c: w.C && w.C[k], p: w.P && w.P[k] })).filter((_, k) => k >= i);
+    const k40 = V.findIndex((v, k) => k > i && v >= 40); if (k40 > 0) m.t40 = T[k40 - 1] + (40 - V[k40 - 1]) / (V[k40] - V[k40 - 1]) * (T[k40] - T[k40 - 1]) - ts;
+    if (end < L) { m.warn.push(`This effort covers ${Math.round(end)} m, so there is no full ${L} m to time.`); return m; }
+    const at = d => lerpAt(D.slice(i), T.slice(i), ds + d) - ts;
+    m.est = at(L); m.to = ts + m.est; m.half1 = at(L / 2); m.half2 = m.est - m.half1; m.vout = lerpAt(T, V, m.to);
+    if (w.gap > 1.5) m.warn.push('The device skipped seconds here. Set Garmin data recording to Every Second for a better estimate.');
+  }
+  if (m.est) { m.time = e.official || m.est; m.avg = type.dist / m.time * 3.6; }
+  return m;
+}
+
+/* ---------- reading a workout summary ---------- */
+function parseSummary(txt) {
+  const out = [];
+  for (let line of (txt || '').split(/[\n;,]+/)) {
+    line = line.trim(); if (!line || /^(warm|cool|rest|recover)/i.test(line)) continue;
+    let gear = null;
+    line = line.replace(/(\d{2})\s*[x×/:]\s*(\d{2})(?!\d)/gi, (all, r, c) => { if (!gear && r >= 36 && r <= 72 && c >= 10 && c <= 24) { gear = [+r, +c]; return ' '; } return all; });
+    const cm = line.match(/(?:^|\s)(\d{1,2})\s*[x×]\s*/i); if (cm) line = line.replace(cm[0], ' ');
+    const dm = line.match(/(\d{2,4})\s*m(?:etres?|eters?)?\b/i) || line.match(/\b[fF]?(60|100|125|150|200|250|300|333|500|750|1000)\b/), sm = line.match(/(\d{1,3})\s*(?:s|secs?|seconds?)\b/i) || line.match(/\b(10|15|20|30|45)\b/);
+    let kind = null;
+    if (/progress/i.test(line)) kind = 'prog';
+    else if (/late|jump/i.test(line)) kind = 'late';
+    else if (/stand|gate|\bss\b|\btt\b/i.test(line)) kind = 'stand';
+    else if (/fly|\bf\d{3}\b/i.test(line)) kind = 'fly';
+    else if (/\broll(ing)?\b/i.test(line)) kind = 'roll';
+    else if (/accel/i.test(line)) kind = dm && !/\d\s*s(ec\w*)?\b/i.test(line) ? 'late' : 'power';
+    else if (/trainer|erg|rollers|watt ?bike|kickr|indoor/i.test(line)) kind = 'power';
+    else if (cm && /\b200\b/.test(line)) kind = 'fly';
+    else if (cm && /sprint|\d\s*s(ec\w*)?\b/i.test(line)) kind = 'power';
+    if (kind) { const len = kind === 'power' || kind === 'prog'; out.push({ count: cm ? +cm[1] : 1, kind, q: len ? (sm ? +sm[1] : kind === 'prog' ? 30 : 15) : dm ? +dm[1] : { roll: 300, late: 200, fly: 200, stand: 125 }[kind], gear }); }
+    else if (gear && out.length) out[out.length - 1].gear = gear;
+  }
+  return out;
+}
+const KINDS = { roll: 'Rolling', late: 'Late accel', fly: 'Flying', stand: 'Standing start', power: 'Trainer accel', prog: 'Trainer progressive' };
+const mkType = (kind, q) => ['power', 'prog'].includes(kind) ? { id: kind + q, name: `${KINDS[kind]} ${q} s`, kind, secs: q } : { id: kind + q, name: `${KINDS[kind]} ${q} m`, kind, dist: q };
+const DEFAULT_TYPES = [...[300, 500].map(q => mkType('roll', q)), ...[100, 200].map(q => mkType('late', q)), ...[100, 150, 200].map(q => mkType('fly', q)), ...[60, 125, 150].map(q => mkType('stand', q)),
+  ...[15, 20].map(q => mkType('power', q)), mkType('prog', 30), { id: 'other', name: 'Other', kind: 'free' }];
+const V1_TYPES = [mkType('stand', 250), { id: 'trainer', name: 'Trainer sprint', kind: 'power' }];
+const JUMP = k => k === 'roll' || k === 'late';
+
+/* ---------- example data: made-up rides sampled once a second from a smooth curve ---------- */
+function simulate(blocks, { phase = 0, power = true } = {}) { // each block: {gear, f:t=>km/h, dur, watts}
+  const s = { t: [], v: [], d: [], c: [], p: [], h: null }, truth = []; let T = 0, D = 0, next = phase, dt = .01;
+  for (const b of blocks) {
+    const t0 = T, d0 = D, log = [];
+    for (let u = 0; u < b.dur; u += dt) {
+      const v = Math.max(0, b.f(u)); D += v / 3.6 * dt; T += dt; if (b.truth) log.push([u + dt, D - d0, v]);
+      if (T >= next) { const r = b.gear[0] / b.gear[1]; s.t.push(Math.round(next - phase)); s.v.push(+v.toFixed(2)); s.d.push(+D.toFixed(2)); s.c.push(Math.round(v / kmh(1, r, 2096))); s.p.push(power ? Math.round(Math.max(0, b.watts ? b.watts(u) : v * 4)) : 0); next += 1; }
+    }
+    if (b.truth) truth.push({ t0, log });
+  }
+  if (!power) s.p = null;
+  return { s, truth };
+}
+const cruise = (dur, v, gear) => ({ dur, gear, f: u => v + 1.5 * Math.sin(u / 7) });
+const glide = (dur, a, b, gear) => ({ dur, gear, f: u => a + (b - a) * u / dur });
+function flyBlock(peak, hold, gear) { // wind up from 32 to peak in 11 s, then fade
+  return { dur: 24, gear, truth: 1, f: u => u < 11 ? 32 + (peak - 32) * (1 - Math.cos(Math.PI * u / 11)) / 2 : peak - (u - 11) * hold, watts: u => u < 3 ? 250 : u < 11 ? 250 + (u - 3) * 85 : 900 - (u - 11) * 38 };
+}
+function standBlock(vm, tau, gear) { return { dur: 26, gear, truth: 1, f: u => vm * (1 - Math.exp(-u / tau)) - Math.max(0, u - 12) * .25, watts: u => u < 1 ? 700 * u : u < 5 ? 850 : 850 - (u - 5) * 24 }; }
+const rampTo = (peak, up, hold, dur, base, gear, before = 0) => ({ dur, gear, truth: 1, f: u => u < before ? base : u < before + up ? base + (peak - base) * Math.sin(Math.PI / 2 * (u - before) / up) : peak - (u - before - up) * hold, watts: u => u < before ? 260 : u < before + up ? 820 : Math.max(300, 700 - (u - before - up) * 14) });
+/* ---------- storage: everything stays in this browser ---------- */
+const DB = (() => {
+  let p; const mem = {};
+  const open = () => p ||= new Promise((ok, no) => { const r = indexedDB.open('track-sprint-log', 1); r.onupgradeneeded = () => { r.result.createObjectStore('sessions', { keyPath: 'id' }); r.result.createObjectStore('kv'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const tx = async (store, mode, fn) => { const db = await open(); return new Promise((ok, no) => { const t = db.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
+  return { all: () => tx('sessions', 'readonly', s => s.getAll()), put: x => tx('sessions', 'readwrite', s => s.put(x)), del: id => tx('sessions', 'readwrite', s => s.delete(id)), get: k => tx('kv', 'readonly', s => s.get(k)), set: (k, v) => tx('kv', 'readwrite', s => s.put(v, k)) };
+})();
+let S = [], cfg = { v: 2, circ: 2096, types: DEFAULT_TYPES, lastBackup: null }, ui = { sel: {}, prog: {}, cmp: {} };
+const $ = q => document.querySelector(q), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n = (v, dp = 0) => v == null || !isFinite(v) ? '–' : v.toFixed(dp), day = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const clock = s => { s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, z = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${z}` : `${m}:${z}`; };
+const typeOf = e => cfg.types.find(t => t.id === e.type) || cfg.types[cfg.types.length - 1];
+const res = (x, e) => measure(x, e, typeOf(e), cfg.circ);
+const gearTxt = e => ratioOf(e) ? `${e.ring}×${e.cog}` : '–';
+let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 5000); };
+const save = async x => { try { await DB.put(x); } catch { toast('This browser could not save the change. Download a backup from Setup.'); } };
+const saveCfg = () => DB.set('cfg', cfg).catch(() => toast('This browser could not save the change.'));
+
+/* metrics offered for each kind of effort: [key, name, unit, decimals, lower is better] */
+const POWER = [['pmax', 'Peak power (1 s)', 'W', 0], ['p5', 'Best 5 s power', 'W', 0], ['p10', 'Best 10 s power', 'W', 0], ['p15', 'Best 15 s power', 'W', 0], ['p30', 'Best 30 s power', 'W', 0], ['torque', 'Peak torque', 'Nm', 0]];
+const METRICS = {
+  roll: null, late: null,
+  fly: [['time', 'Time', 's', 2, 1], ['vpeak', 'Peak speed', 'km/h', 1], ['vin', 'Speed at the start line', 'km/h', 1], ['vout', 'Speed at the finish', 'km/h', 1], ['peakAt', 'Distance to peak speed', 'm', 0, 1], ['fade', 'Speed lost from peak', '%', 1, 1], ['cmax', 'Peak cadence', 'rpm', 0], ...POWER],
+  stand: [['time', 'Time', 's', 2, 1], ['half1', 'First half', 's', 2, 1], ['half2', 'Second half', 's', 2, 1], ['t40', 'Standstill to 40 km/h', 's', 2, 1], ['vmax', 'Peak speed', 'km/h', 1], ['cmax', 'Peak cadence', 'rpm', 0], ...POWER],
+  power: [['avgp', 'Average power', 'W', 0], ...POWER.slice(0, 2), ['ttp', 'Time to peak power', 's', 0, 1], ['cmax', 'Peak cadence', 'rpm', 0], ['cavg', 'Average cadence', 'rpm', 0], ...POWER.slice(2), ['vmax', 'Peak speed', 'km/h', 1]],
+  prog: [['avgp', 'Average power', 'W', 0], ['pw1', 'Power, first third', 'W', 0], ['pw3', 'Power, last third', 'W', 0], ['build', 'Build from first to last third', '%', 0], ['c3', 'Cadence, last third', 'rpm', 0], ['cmax', 'Peak cadence', 'rpm', 0], ...POWER],
+  free: [['vmax', 'Peak speed', 'km/h', 1], ['cmax', 'Peak cadence', 'rpm', 0], ...POWER]
+};
+METRICS.roll = METRICS.late = [['time', 'Time', 's', 2, 1], ['vpeak', 'Peak speed', 'km/h', 1], ['gain', 'Speed gained', 'km/h', 1], ['tpeak', 'Time from jump to peak', 's', 1, 1], ['vin', 'Speed at the jump', 'km/h', 1], ['vout', 'Speed at the finish', 'km/h', 1], ['peakAt', 'Distance to peak speed', 'm', 0, 1], ['fade', 'Speed lost from peak', '%', 1, 1], ['cmax', 'Peak cadence', 'rpm', 0], ...POWER];
+const fmt = (m, v) => v == null ? '–' : `${v.toFixed(m[3])} ${m[2]}`;
+
+/* ---------- charts ---------- */
+function ticks(a, b, k) { const r = (b - a) / k, p = 10 ** Math.floor(Math.log10(r)), s = [1, 2, 5, 10].find(q => q * p >= r) * p, o = []; for (let v = Math.ceil(a / s - 1e-9) * s; v <= b + s * 1e-6; v += s) o.push(+v.toFixed(6)); return o; }
+/* o: series[{name,color,pts:[{x,y,tip}],dots,line}], x:[min,max], xf, yf, xt(ticks), bands, vlines, shade, onDrag, onPick, h, label */
+function chart(el, o) {
+  const W = Math.max(280, el.clientWidth), H = o.h || 240, L = 46, R = 26, T = 12, B = 28;
+  const all = o.series.flatMap(s => s.pts.filter(p => p.y != null)); if (!all.length) { el.innerHTML = '<p class="soft">Nothing recorded for this measure.</p>'; return; }
+  let [x0, x1] = o.x || [Math.min(...all.map(p => p.x)), Math.max(...all.map(p => p.x))]; if (x0 === x1) { x0 -= 1; x1 += 1; }
+  const vis = all.filter(p => p.x >= x0 && p.x <= x1); let y0 = Math.min(...vis.map(p => p.y)), y1 = Math.max(...vis.map(p => p.y)); const pad = (y1 - y0) * .1 || Math.max(.5, y1 * .05); y0 = o.zero ? 0 : y0 - pad; y1 += (o.vlines || []).length ? pad * 2.6 : pad;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B), xf = o.xf || (v => v), yf = o.yf || (v => v);
+  let g = '';
+  for (const b of o.bands || []) g += `<rect x="${X(b.a)}" y="${T}" width="${Math.max(2, X(b.b) - X(b.a))}" height="${H - T - B}" fill="var(--cote)" opacity="${b.on ? .55 : .25}"/><text x="${(X(b.a) + X(b.b)) / 2}" y="${T + 13}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${b.n}</text>`;
+  for (const v of ticks(y0, y1, 6)) g += `<path d="M${L} ${Y(v)}H${W - R}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+  for (const v of o.xt || ticks(x0, x1, W < 500 ? 4 : 7)) g += `<text x="${X(v)}" y="${H - 8}" text-anchor="middle">${xf(v)}</text>`;
+  for (const v of o.vlines || []) g += `<path d="M${X(v.x)} ${T}V${H - B}" stroke="${v.c || 'var(--red)'}" stroke-width="2"/>${v.n ? `<text x="${X(v.x) + (v.left ? -5 : 5)}" y="${T + 13}" text-anchor="${v.left ? 'end' : 'start'}">${v.n}</text>` : ''}`;
+  g += `<svg x="${L}" y="0" width="${W - L - R}" height="${H - B}" overflow="${o.x ? 'hidden' : 'visible'}"><g transform="translate(${-L})">`;
+  for (const s of o.series) {
+    if (s.line !== false) { let d = '', pen = 0; for (const p of s.linePts || s.pts) { if (p.y == null) { pen = 0; continue; } d += `${pen ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`; pen = 1; } g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`; }
+    if (s.dots) for (const p of s.pts) if (p.y != null) g += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.big ? 7 : 4.5}" fill="${s.color}" stroke="var(--bg)" stroke-width="2"/>`;
+  }
+  g += '</g></svg><path class="cur" stroke="var(--soft)" visibility="hidden"/><rect class="br" y="' + T + '" height="' + (H - T - B) + '" fill="var(--act)" opacity=".25" visibility="hidden"/>';
+  el.innerHTML = `${o.series.length > 1 ? `<div class="legend">${o.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : ''}<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.label || 'Chart')}">${g}</svg><div class="tip"></div>`;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip'), cur = el.querySelector('.cur'), br = el.querySelector('.br'); let down = null;
+  const px = ev => (ev.clientX - svg.getBoundingClientRect().left) * W / svg.getBoundingClientRect().width, inv = q => x0 + (Math.max(L, Math.min(W - R, q)) - L) / (W - L - R) * (x1 - x0);
+  svg.onpointermove = ev => {
+    const q = px(ev), rc = svg.getBoundingClientRect(), qy = ev.clientY - rc.top; let html = '', at = q;
+    if (down != null) { br.setAttribute('x', Math.min(down, q)); br.setAttribute('width', Math.abs(q - down)); br.setAttribute('visibility', 'visible'); }
+    if (o.series[0].dots) { let b = null, bd = 900; for (const p of all) { const dd = (X(p.x) - q) ** 2 + (Y(p.y) - qy) ** 2; if (dd < bd) { bd = dd; b = p; } } if (b) { html = b.tip; at = X(b.x); } }
+    else { const v = inv(q); html = esc(o.xtip ? o.xtip(v) : xf(v)); for (const s of o.series) { let b = null; for (const p of s.pts) if (p.y != null && (!b || Math.abs(p.x - v) < Math.abs(b.x - v))) b = p; if (b) html += `<br>${o.series.length > 1 ? `<span class="sw" style="background:${s.color}"></span>` : ''}${n(b.y, o.dp ?? 1)} ${o.unit || ''}`; } cur.setAttribute('d', `M${q} ${T}V${H - B}`); cur.setAttribute('visibility', 'visible'); }
+    tip.innerHTML = html; tip.style.display = html ? 'block' : 'none'; const tw = tip.offsetWidth, f = rc.width / W; tip.style.left = Math.max(0, Math.min(rc.width - tw, at * f + (at * f > rc.width / 2 ? -tw - 12 : 12))) + 'px'; tip.style.top = svg.offsetTop + 22 + 'px';
+  };
+  svg.onpointerleave = () => { tip.style.display = 'none'; cur.setAttribute('visibility', 'hidden'); };
+  if (o.onDrag) {
+    svg.style.cursor = 'crosshair';
+    svg.onpointerdown = ev => { down = px(ev); svg.setPointerCapture(ev.pointerId); };
+    svg.onpointerup = ev => { const a = down, b = px(ev); down = null; br.setAttribute('visibility', 'hidden'); if (a == null) return; Math.abs(b - a) < 6 ? o.onPick && o.onPick(inv(b)) : o.onDrag(inv(Math.min(a, b)), inv(Math.max(a, b))); };
+    svg.onpointercancel = () => { down = null; br.setAttribute('visibility', 'hidden'); };
+  }
+}
+let charts = []; const draw = (id, o) => charts.push([id, o]); const paint = () => { for (const [id, o] of charts) { const el = document.getElementById(id); if (el) chart(el, o); } };
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(paint, 120); });
+
+/* ---------- importing ---------- */
+function redetect(x, thr, sig) {
+  x.signal = sig || x.signal || defaultSignal(x); if (!x.s[x.signal]) x.signal = defaultSignal(x);
+  x.threshold = thr || autoThreshold(x, x.signal); const r = detect(x, x.signal, x.threshold);
+  x.efforts = r.efforts.map(e => ({ ...e, id: Math.random().toString(36).slice(2, 9), type: null, ring: x.ring || null, cog: x.cog || null }));
+  x.efforts.forEach(e => e.type = guessType(x, e, cfg.types)); x.touched = false; return r;
+}
+async function importFiles(list) {
+  let added = [], dup = 0, skip = 0, bad = [];
+  toast('Reading files…');
+  for (const f of list) try {
+    for await (const [name, u8] of fitFiles(f.name, new Uint8Array(await f.arrayBuffer()))) try {
+      const x = fitToSession(u8.slice().buffer, name);
+      if (x.skip) { skip++; continue; } if (S.some(y => y.id === x.id)) { dup++; continue; }
+      x.summary = ''; redetect(x); await DB.put(x); S.push(x); added.push(x);
+    } catch (e) { bad.push(name); }
+  } catch (e) { bad.push(f.name); }
+  S.sort((a, b) => b.start - a.start);
+  const parts = [`${added.length} session${added.length === 1 ? '' : 's'} added`]; if (dup) parts.push(`${dup} already here`); if (skip) parts.push(`${skip} skipped (not a ride, or no usable data)`); if (bad.length) parts.push(`could not read ${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ` and ${bad.length - 3} more` : ''}`);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  if (added.length === 1) location.hash = '#/session/' + added[0].id; render(); toast(parts.join(', ') + '.');
+}
+function addExamples() {
+  const mk = (dago, place, summary, blocks, o) => { const { s } = simulate(blocks, o); const start = Date.now() - dago * 864e5, x = { id: 'example' + dago, start, file: 'example', place, example: true, s, summary }; redetect(x); applySummary(x); return x; };
+  const g1 = [50, 15], g2 = [52, 14], gs = [48, 15], out = [];
+  [[118, 57.6, .72, 46.8, 5.4, g1], [97, 58.7, .66, 47.6, 5.2, g1], [70, 59.4, .6, 48.5, 5.05, g1], [44, 60.9, .62, 49.4, 4.9, g2], [23, 61.8, .5, 50.2, 4.75, g2], [6, 62.6, .42, 51.1, 4.6, g2]].forEach(([d, v, f, sv, tau, g], i) => {
+    const b = [cruise(200, 31, g)], G = g.join('x'); for (const k of [0, -.6]) b.push(flyBlock(v + k, f, g), glide(18, v - 7, 31, g), cruise(180, 31, g));
+    b.push(glide(20, 31, 40, g), rampTo(v - 2.5, 7 - i * .25, .3, 24, 40, g, 6), glide(20, v - 7, 31, g), cruise(180, 31, g), rampTo(v - 6, 9 - i * .3, .22, 32, 31, g), glide(20, v - 11, 31, g), cruise(120, 31, g));
+    b.push(glide(14, 31, 0, g)); for (const k of [0, .5]) { const q = standBlock(sv + k, tau, gs); q.dur = 17; b.push({ dur: 60, gear: gs, f: () => 0 }, q, glide(25, sv - 3, 0, gs)); }
+    out.push(mk(d, 'track', `2 x flying 200 on ${G}\n1 x late accel 200 on ${G}\n1 x rolling 300 on ${G}\n2 x standing start 125 on 48x15`, b, { phase: (i * .37) % 1 }));
+  });
+  [[84, 900], [52, 945], [15, 990]].forEach(([d, w]) => { const b = [cruise(180, 28, g1)]; for (const k of [0, 25]) b.push({ dur: 15, gear: g1, f: u => 28 + 24 * (1 - Math.exp(-u / 3)), watts: u => (w + k) * (u < 2 ? .3 + u * .35 : Math.exp(-(u - 2) / 18)) }, glide(15, 50, 28, g1), cruise(150, 28, g1));
+    b.push({ dur: 30, gear: g1, f: u => 30 + u * .8, watts: u => w * (.32 + u * .016) }, glide(15, 50, 28, g1), cruise(90, 28, g1)); out.push(mk(d, 'trainer', '2 x 15 sec accel on 50x15\n1 x 30 sec progressive on 50x15', b)); });
+  return out;
+}
+function applySummary(x) {
+  const plan = parseSummary(x.summary).flatMap(b => Array(b.count).fill(b)); if (!plan.length) return 'No efforts found in the summary. Try a line like “3 x flying 200 on 52x14”.';
+  x.efforts.forEach((e, i) => { const b = plan[i]; if (!b) return; let t = cfg.types.find(q => q.kind === b.kind && (q.dist || q.secs) === b.q);
+    if (!t) { t = mkType(b.kind, b.q); cfg.types = [...cfg.types.slice(0, -1), t, cfg.types[cfg.types.length - 1]]; saveCfg(); }
+    e.type = t.id; if (b.gear) [e.ring, e.cog] = b.gear; });
+  x.touched = true; const a = plan.length, b = x.efforts.length;
+  return a === b ? `Labelled ${b} effort${b === 1 ? '' : 's'}.` : `The summary lists ${a} effort${a === 1 ? '' : 's'} and ${b} ${b === 1 ? 'was' : 'were'} found. They were matched in order, so ${b > a ? 'remove any that are not real efforts' : 'add the missing ones on the chart'}, then apply again.`;
+}
+const headline = (x, e, r = res(x, e)) => { const t = typeOf(e), k = t.kind; return r.time ? `${n(r.time, 2)} s` : r.avgp ? `${n(r.avgp)} W average` : !t.dist && r.pmax ? `${n(r.pmax)} W` : r.vmax ? `${n(r.vmax, 1)} km/h` : r.cmax ? `${n(r.cmax)} rpm` : '–'; };
+
+/* ---------- screens ---------- */
+const opt = (v, t, cur) => `<option value="${esc(v)}"${String(v) === String(cur ?? '') ? ' selected' : ''}>${esc(t)}</option>`;
+function vSessions() {
+  const ex = S.some(x => x.example);
+  return `<h2>Sessions</h2><p class="soft">Add the FIT files from your track and trainer sessions. Everything stays in this browser.</p>
+  <div class="drop" id="drop"><h3>Drop FIT files here</h3><p>In Garmin Connect on the web, open the activity, choose the gear icon, then Export File (or Export Original). The zip it gives you works as it is, and you can add many at once.</p>
+  <div class="row mid"><label class="btn main" tabindex="0" id="pickL">Choose files<input id="file" type="file" multiple hidden></label>${S.length ? '' : '<button data-a="examples">Try it with example data</button>'}${ex ? '<button data-a="noexamples">Remove example data</button>' : ''}</div></div>
+  ${ex ? '<p class="small soft">Sessions marked “example” are made up, to show how the app works.</p>' : ''}
+  ${S.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th>Where</th><th>Efforts</th><th>Best of each type</th><th></th></tr></thead><tbody>${S.map(x => {
+    const best = {}; x.efforts.forEach(e => { const r = res(x, e), t = typeOf(e), k = r.time || (r.avgp ? -r.avgp : r.pmax ? -r.pmax : r.vmax ? -r.vmax : 0); if (!best[t.name] || k < best[t.name][0]) best[t.name] = [k, headline(x, e, r)]; });
+    return `<tr><td style="white-space:nowrap"><a href="#/session/${x.id}">${day(x.start)}</a>${x.example ? ' <span class="small soft">example</span>' : ''}</td><td>${x.place === 'track' ? 'Track' : 'Trainer'}</td><td>${x.efforts.length}</td><td>${Object.entries(best).map(([k, v]) => `${esc(k)}: <b>${v[1]}</b>`).join('<br>')}</td><td class="n"><button class="quiet" data-a="del" data-id="${x.id}" aria-label="Delete session from ${day(x.start)}">Delete</button></td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
+}
+function vSession(id) {
+  const x = S.find(y => y.id === id); if (!x) return '<h2>Session not found</h2><p><a href="#/">Back to sessions</a></p>';
+  const sel = x.efforts.find(e => e.id === ui.sel[id]) || x.efforts[0], sig = x.signal, unit = { v: 'km/h', c: 'rpm', p: 'W' };
+  const show = x.s[sig] ? sig : defaultSignal(x);
+  draw('c-ses', { h: 230, label: 'Whole session with efforts shaded', unit: unit[show], dp: show === 'v' ? 1 : 0, zero: 1, xf: clock, series: [{ color: 'var(--s1)', pts: x.s.t.map((t, i) => ({ x: t, y: x.s[show][i] })) }],
+    xt: ticks(0, x.s.t[x.s.t.length - 1] / 60, innerWidth < 500 ? 4 : 8).map(v => v * 60), bands: x.efforts.map((e, i) => ({ a: e.t0, b: e.t1, n: i + 1, on: e === sel })),
+    onPick: t => { const e = x.efforts.find(e => t >= e.t0 - 8 && t <= e.t1 + 8); if (e) { ui.sel[id] = e.id; render(); } },
+    onDrag: (a, b) => { if (b - a < 3) return; const e = { id: Math.random().toString(36).slice(2, 9), t0: Math.floor(a), t1: Math.ceil(b), ring: x.ring || null, cog: x.cog || null }; e.type = guessType(x, e, cfg.types); x.efforts.push(e); x.efforts.sort((p, q) => p.t0 - q.t0); x.touched = true; ui.sel[id] = e.id; save(x); render(); toast('Effort added.'); } });
+  return `<p class="small"><a href="#/">All sessions</a></p><h2>${day(x.start)}, ${x.place === 'track' ? 'track' : 'trainer'}${x.example ? ' (example)' : ''}</h2>
+  <div class="cols"><div><h3>Workout summary</h3><textarea id="summary" data-k="summary" aria-label="Workout summary" placeholder="3 x flying 200 on 52x14&#10;1 x rolling 300 on 52x14&#10;2 x standing start 125 on 48x15">${esc(x.summary)}</textarea>
+  <div class="row mid" style="margin-top:8px"><button class="main" data-a="apply">Label efforts from summary</button></div><p class="small soft" style="margin-top:8px">One line for each block, in the order you rode them. The type and gear are filled in for you.</p></div>
+  <div><h3>Session details</h3><div class="row"><label class="f">Where<select id="place" data-k="place">${opt('track', 'Track', x.place)}${opt('trainer', 'Trainer', x.place)}</select></label>
+  <span class="gear row" style="gap:8px"><label class="f">Usual chainring<input id="sring" type="number" inputmode="numeric" data-k="ring" value="${x.ring || ''}"></label><label class="f">Usual cog<input id="scog" type="number" inputmode="numeric" data-k="cog" value="${x.cog || ''}"></label></span>
+  <label class="f">Speed comes from<select id="src" data-k="speedSource">${opt('', 'Recorded speed', x.speedSource)}${opt('cadence', 'Cadence and gear', x.speedSource)}</select></label></div>
+  ${x.s.p ? `<p style="margin-top:14px"><label><input type="checkbox" id="poff" data-k="powerOff"${x.powerOff ? ' checked' : ''}>Leave this session’s power out of the results</label></p>` : '<p class="small soft" style="margin-top:14px">No power in this file.</p>'}${x.s.c ? '' : '<p class="small soft">No cadence in this file.</p>'}
+  ${x.gps && x.place === 'track' ? '<p class="small soft">This file has GPS positions. If there was no wheel sensor, speed on an indoor track will be unreliable, so use cadence and gear.</p>' : ''}</div></div>
+  <h3>${x.efforts.length} effort${x.efforts.length === 1 ? '' : 's'} found</h3><p class="soft small">Tap a shaded effort to open it. Drag across the chart to add one that was missed.</p><div class="chart" id="c-ses"></div>
+  <div class="row"><label class="f">Find efforts by<select id="sig" data-k="signal">${['v', 'c', 'p'].filter(k => x.s[k]).map(k => opt(k, { v: 'Speed', c: 'Cadence', p: 'Power' }[k], sig)).join('')}</select></label><label class="f">Above (${unit[sig]})<input id="thr" type="number" value="${x.threshold}"></label><button data-a="redetect">Find efforts again</button></div>
+  ${x.efforts.length ? `<div class="scroll" style="margin-top:22px"><table><thead><tr><th>Effort</th><th>Type</th><th>Gear</th><th class="n">Result</th><th class="n">Peak speed</th><th class="n">Peak cadence</th><th class="n">Peak power</th></tr></thead><tbody>${x.efforts.map((e, i) => { const r = res(x, e); return `<tr class="pick${e === sel ? ' sel' : ''}" data-sel="${e.id}"><td><button class="quiet" data-sel="${e.id}">${i + 1}</button> <span class="soft small">at ${clock(e.t0)}</span></td><td>${esc(typeOf(e).name)}</td><td>${gearTxt(e)}</td><td class="n"><b>${headline(x, e, r)}</b></td><td class="n">${n(r.vmax, 1)}</td><td class="n">${n(r.cmax)}</td><td class="n">${n(r.pmax)}</td></tr>`; }).join('')}</tbody></table></div>${vEffort(x, sel, x.efforts.indexOf(sel))}` : ''}`;
+}
+function vEffort(x, e, i) {
+  const r = res(x, e), ty = typeOf(e), rt = ratioOf(e), figs = [];
+  const add = (v, l) => v && v !== '–' && figs.push(`<div><b>${v}</b><span>${l}</span></div>`), u = (v, dp, un) => v == null ? null : `${n(v, dp)} ${un}`;
+  if (ty.dist) add(r.time && `${n(r.time, 2)} s`, e.official ? 'Timed' : 'Estimated time');
+  if (e.official && r.est) add(u(r.est, 2, 's'), 'Estimate from file');
+  if (ty.secs) { add(u(r.avgp, 0, 'W'), `Average over ${ty.secs} s`); if (ty.kind === 'prog') { add(u(r.pw1, 0, 'W'), `First ${n(ty.secs / 3)} s`); add(u(r.pw3, 0, 'W'), `Last ${n(ty.secs / 3)} s`); add(r.build == null ? null : `${r.build > 0 ? '+' : ''}${n(r.build)}%`, 'Build, first to last'); add(r.c1 == null ? null : `${n(r.c1)} to ${n(r.c3)} rpm`, 'Cadence, first to last'); } else { add(r.ttp == null ? null : `${n(r.ttp)} s`, 'To peak power'); add(u(r.cavg, 0, 'rpm'), 'Average cadence'); } }
+  const line = ty.kind === 'fly' || JUMP(ty.kind);
+  if (line) { add(u(r.vin, 1, 'km/h'), JUMP(ty.kind) ? 'At the jump' : 'At the start line'); if (JUMP(ty.kind)) { add(u(r.gain, 1, 'km/h'), 'Speed gained'); add(u(r.tpeak, 1, 's'), 'Jump to peak'); } add(u(r.vpeak, 1, 'km/h'), 'Peak speed'); add(r.peakAt == null ? null : `${n(r.peakAt)} m`, 'Peak reached after'); add(u(r.vout, 1, 'km/h'), 'At the finish'); add(r.fade == null ? null : `${n(r.fade, 1)}%`, 'Lost from peak'); }
+  else { if (ty.kind === 'stand') { add(u(r.half1, 2, 's'), `First ${ty.dist / 2} m`); add(u(r.half2, 2, 's'), `Last ${ty.dist / 2} m`); add(u(r.t40, 2, 's'), 'To 40 km/h'); } add(u(r.vmax, 1, 'km/h'), 'Peak speed'); }
+  add(u(r.cmax, 0, 'rpm'), 'Peak cadence'); add(u(r.pmax, 0, 'W'), 'Peak power'); add(u(r.p5, 0, 'W'), 'Best 5 s'); add(u(r.p10, 0, 'W'), 'Best 10 s'); add(u(r.torque, 0, 'Nm'), 'Peak torque');
+  let src, xl, rng, lines = [];
+  if (r.curve && ty.dist) { src = r.curve.map(q => ({ x: q.d, v: q.v, c: q.c, p: q.p })); rng = [line ? Math.max(src[0].x, -150) : 0, Math.min(src[src.length - 1].x, ty.dist * 1.15)]; xl = v => `${Math.round(v)} m`;
+    if (r.time) lines = line ? [{ x: 0, n: JUMP(ty.kind) ? 'Jump' : 'Start' }, { x: ty.dist, n: 'Finish', left: 1 }] : [{ x: ty.dist, n: 'Finish', left: 1 }]; }
+  else if (r.curve) { src = r.curve.map(q => ({ x: q.t, v: q.v, c: q.c, p: q.p })); xl = v => `${+v.toFixed(1)} s`; rng = [Math.max(src[0].x, -5), Math.min(src[src.length - 1].x, ty.secs + 5)]; lines = [{ x: 0, n: 'Start' }, { x: ty.secs, n: 'End', left: 1 }]; }
+  else { const q = slice(x, e, cfg.circ, 0, 0); if (q) { src = q.T.map((t, k) => ({ x: t - q.T[0], v: q.V && q.V[k], c: q.C && q.C[k], p: q.P && q.P[k] })); xl = v => `${+v.toFixed(1)} s`; } }
+  let plots = ''; if (src) for (const [k, name, un, dp] of [['v', 'Speed', 'km/h', 1], ['c', 'Cadence', 'rpm', 0], ['p', 'Power', 'W', 0]].sort((a, b) => ty.secs ? (b[0] === 'p') - (a[0] === 'p') : 0)) if (src.some(q => q[k])) { const big = k === (ty.secs && src.some(q => q.p) ? 'p' : 'v'); plots += `<div${big ? ' style="grid-column:1/-1"' : ''}><p class="small" style="margin:10px 0 0">${name} (${un})</p><div class="chart" id="c-${k}"></div></div>`; draw('c-' + k, { h: big ? 250 : 170, unit: un, dp, label: name + ' through the effort', x: rng, xf: xl, series: [{ color: 'var(--s1)', pts: src.map(q => ({ x: q.x, y: q[k] })), dots: 0 }], vlines: lines }); }
+  return `<div class="eff" id="effort"><h3 style="margin-top:0">Effort ${i + 1}</h3>
+  <div class="row"><label class="f">Type<select id="etype" data-e="type">${cfg.types.map(t => opt(t.id, t.name, e.type)).join('')}</select></label>
+  <span class="gear row" style="gap:8px"><label class="f">Chainring<input id="ering" type="number" inputmode="numeric" data-e="ring" value="${e.ring || ''}"></label><label class="f">Cog<input id="ecog" type="number" inputmode="numeric" data-e="cog" value="${e.cog || ''}"></label></span>
+  ${ty.dist ? `<label class="f">Official time (s)<input id="eoff" type="number" step="0.001" inputmode="decimal" data-e="official" value="${e.official || ''}"></label>` : ''}
+  <label class="f" style="flex:1 1 180px">Note<input id="enote" data-e="note" value="${esc(e.note)}"></label></div>
+  ${rt || r.implied ? `<p class="small soft" style="margin-top:10px">${rt ? `Ratio ${rt.toFixed(2)}, ${inches(rt, cfg.circ).toFixed(1)} gear inches, ${rollout(rt, cfg.circ).toFixed(2)} m per pedal turn. ` : ''}${r.implied && !rt ? `Speed and cadence point to a ratio of ${r.implied.toFixed(2)}.` : ''}</p>` : ''}
+  ${r.warn.map(w => `<div class="note warn">${esc(w)}</div>`).join('')}<div class="figs">${figs.join('')}</div><div class="cols">${plots}</div>
+  ${line && r.est ? `<p style="margin-top:8px"><label class="f">Move the start line: ${e.shift || 0} m from ${JUMP(ty.kind) ? 'the jump the app found' : `the fastest ${ty.dist} m`}<input id="eshift" type="range" min="-60" max="60" step="5" data-e="shift" value="${e.shift || 0}"></label></p><p class="small soft">${JUMP(ty.kind) ? `The app times ${ty.dist} m from where your speed starts to climb. If you jumped earlier or later, move it here.` : `The app times your fastest ${ty.dist} m. If you know the painted line came earlier or later, move it here.`}</p>` : ''}
+  <div class="row mid" style="margin-top:10px"><span class="small soft">Runs ${clock(e.t0)} to ${clock(e.t1)}</span><span>Start <button data-nudge="t0,-1" aria-label="Start one second earlier">−1 s</button> <button data-nudge="t0,1" aria-label="Start one second later">+1 s</button></span><span>End <button data-nudge="t1,-1" aria-label="End one second earlier">−1 s</button> <button data-nudge="t1,1" aria-label="End one second later">+1 s</button></span><button data-a="deleff">Remove this effort</button></div></div>`;
+}
+const everyEffort = () => S.flatMap(x => x.efforts.map((e, i) => ({ x, e, i }))).sort((a, b) => a.x.start - b.x.start || a.e.t0 - b.e.t0);
+const usedTypes = all => cfg.types.filter(t => all.some(a => typeOf(a.e) === t));
+const empty = h => `<h2>${h}</h2><p>There is nothing to show yet. <a href="#/">Add some sessions</a> first.</p>`;
+function vProgress() {
+  const all = everyEffort(), types = usedTypes(all); if (!types.length) return empty('Progress');
+  const P = ui.prog, ty = types.find(t => t.id === P.type) || types[0], M = METRICS[ty.kind];
+  const rows0 = all.filter(a => typeOf(a.e) === ty).map(a => ({ ...a, r: res(a.x, a.e) })), avail = M.filter(m => rows0.some(a => a.r[m[0]] != null)), m = avail.find(q => q[0] === P.metric) || avail[0];
+  const gears = [...new Set(rows0.map(a => gearTxt(a.e)).filter(g => g !== '–'))].sort(), places = [...new Set(rows0.map(a => a.x.place))];
+  const gear = gears.includes(P.gear) ? P.gear : '', place = places.length > 1 && places.includes(P.place) ? P.place : '', byGear = P.by === 'gear';
+  const rows = m ? rows0.filter(a => a.r[m[0]] != null && (!gear || gearTxt(a.e) === gear) && (!place || a.x.place === place) && (!byGear || ratioOf(a.e))) : [];
+  const low = m && m[4], better = (a, b) => low ? a < b : a > b, val = a => a.r[m[0]]; let best = null; rows.forEach(a => { if (!best || better(val(a), val(best))) best = a; });
+  const sess = {}; rows.forEach(a => { const c = sess[a.x.id]; if (!c || better(val(a), val(c))) sess[a.x.id] = a; }); const tops = Object.values(sess).sort((a, b) => a.x.start - b.x.start);
+  const f = (v, id, l, o) => `<label class="f">${l}<select id="${id}" data-p="${v}">${o}</select></label>`;
+  let body = '<p class="soft" style="margin-top:20px">No efforts match these choices.</p>';
+  if (rows.length) {
+    const X = a => byGear ? inches(ratioOf(a.e), cfg.circ) : a.x.start, tip = a => `<b>${fmt(m, val(a))}</b><br>${day(a.x.start)}, effort ${a.i + 1}<br>${gearTxt(a.e)}${m[0] === 'time' ? (a.e.official ? ', timed' : ', estimated') : ''}`;
+    const ser = ['track', 'trainer'].filter(p => rows.some(a => a.x.place === p)).map(p => ({ name: p === 'track' ? 'Track' : 'Trainer', color: p === 'track' ? 'var(--s1)' : 'var(--s2)', dots: 1, line: !byGear, pts: rows.filter(a => a.x.place === p).map(a => ({ x: X(a), y: val(a), tip: tip(a), big: a === best })), linePts: tops.filter(a => a.x.place === p).map(a => ({ x: X(a), y: val(a) })) }));
+    const span = Math.max(...rows.map(X)) - Math.min(...rows.map(X)), dates = byGear ? null : tops.filter((_, i) => i % Math.ceil(tops.length / (innerWidth < 500 ? 3 : 7)) === 0).map(a => a.x.start).filter((v, i, z) => !i || v - z[i - 1] > span * (innerWidth < 500 ? .22 : .08));
+    draw('c-prog', { h: 320, label: `${ty.name}: ${m[1]}`, series: ser, xt: dates, xf: v => byGear ? `${+v.toFixed(1)}″` : new Date(v).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), yf: v => +v.toFixed(2) });
+    const a = tops[0], z = tops[tops.length - 1], dl = val(z) - val(a), same = Math.abs(dl) < 10 ** -m[3] / 2;
+    body = `<div class="figs" style="margin-top:22px"><div><b>${fmt(m, val(best))}</b><span>Best, ${day(best.x.start)}${ratioOf(best.e) ? ` on ${gearTxt(best.e)}` : ''}</span></div>${tops.length > 1 ? `<div><b>${fmt(m, val(z))}</b><span>Best of latest session</span></div><div><b>${same ? 'No change' : `${fmt(m, Math.abs(dl))} ${m[2] === 's' && m[0] !== 'peakAt' ? (dl < 0 ? 'faster' : 'slower') : dl < 0 ? 'lower' : 'higher'}`}</b><span>Latest against first session, ${day(a.x.start)}</span></div>` : ''}</div>
+    <p style="margin:0"><b>${esc(ty.name)}: ${m[1].toLowerCase()} (${m[2]})</b></p><p class="small soft" style="margin:0">${low ? 'Lower is better. ' : ''}${byGear ? 'Each dot is one effort, placed by gear inches.' : 'Each dot is one effort. The line joins the best of each session, and the largest dot is your best.'}</p><div class="chart" id="c-prog"></div>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Where</th><th>Gear</th>${avail.slice(0, 6).map(q => `<th class="n">${q[1]} (${q[2]})</th>`).join('')}</tr></thead><tbody>${[...rows].reverse().map(a => `<tr><td style="white-space:nowrap"><a href="#/session/${a.x.id}" data-go="${a.e.id}">${day(a.x.start)}, effort ${a.i + 1}</a></td><td>${a.x.place === 'track' ? 'Track' : 'Trainer'}</td><td>${gearTxt(a.e)}</td>${avail.slice(0, 6).map(q => `<td class="n">${a === best && q === m ? '<b>' : ''}${n(a.r[q[0]], q[3])}${a === best && q === m ? '</b>' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  return `<h2>Progress</h2><div class="row" style="margin-top:14px">${f('type', 'ptype', 'Effort type', types.map(t => opt(t.id, t.name, ty.id)).join(''))}${m ? f('metric', 'pmet', 'Measure', avail.map(q => opt(q[0], q[1], m[0])).join('')) : ''}${gears.length ? f('gear', 'pgear', 'Gear', opt('', 'All gears', gear) + gears.map(g => opt(g, g, gear)).join('')) : ''}${places.length > 1 ? f('place', 'pplace', 'Where', opt('', 'Track and trainer', place) + opt('track', 'Track', place) + opt('trainer', 'Trainer', place)) : ''}${gears.length > 1 ? f('by', 'pby', 'Plot against', opt('', 'Date', P.by) + opt('gear', 'Gear', P.by)) : ''}</div>${body}`;
+}
+function vCompare() {
+  const all = everyEffort(), types = usedTypes(all); if (!types.length) return empty('Compare');
+  const C = ui.cmp, ty = types.find(t => t.id === C.type) || types[0], rows = all.filter(a => typeOf(a.e) === ty).map(a => ({ ...a, r: res(a.x, a.e) })).reverse();
+  let pick = (C.pick || []).filter(id => rows.some(a => a.e.id === id));
+  if (!C.pick || C.for !== ty.id) { const k = ty.dist ? a => a.r.time || 1e9 : a => -(a.r.avgp || a.r.pmax || a.r.vmax || 0), top = l => [...l].sort((a, b) => k(a) - k(b))[0]; const first = rows[rows.length - 1], last = rows[0]; pick = [...new Set([top(rows.filter(a => a.x === last.x)).e.id, top(rows.filter(a => a.x === first.x)).e.id])]; C.pick = pick; C.for = ty.id; }
+  const slots = C.slots ||= {}; for (const k in slots) if (!pick.includes(k)) delete slots[k]; pick.forEach(id => { if (!slots[id]) slots[id] = [1, 2, 3, 4].find(s => !Object.values(slots).includes(s)); });
+  const ch = pick.map(id => rows.find(a => a.e.id === id)), col = a => `var(--s${slots[a.e.id]})`, name = a => `${day(a.x.start)}, effort ${a.i + 1}`;
+  const pts = (a, k) => { if (a.r.curve) return a.r.curve.map(q => ({ x: ty.dist ? q.d : q.t, y: q[k] })); const q = slice(a.x, a.e, cfg.circ, 0, 0), Y = q && { v: q.V, c: q.C, p: q.P }[k]; return Y ? q.T.map((t, i) => ({ x: t - q.T[0], y: Y[i] })) : []; };
+  let plots = ''; const dist = !!ty.dist && ch.some(a => a.r.curve);
+  for (const [k, nm, un, dp] of [['v', 'Speed', 'km/h', 1], ['c', 'Cadence', 'rpm', 0], ['p', 'Power', 'W', 0]]) { const ser = ch.map(a => ({ name: name(a), color: col(a), pts: pts(a, k) })).filter(s => s.pts.some(p => p.y)); if (!ser.length) continue; plots += `<h3>${nm} (${un})</h3><div class="chart" id="k-${k}"></div>`; draw('k-' + k, { h: k === 'v' ? 300 : 200, unit: un, dp, label: nm + ' compared', series: ser, x: dist ? [ty.kind === 'stand' ? 0 : -100, ty.dist * 1.1] : ty.secs ? [-3, ty.secs + 3] : null, xf: v => dist ? `${Math.round(v)} m` : `${+v.toFixed(1)} s`, vlines: dist ? (ty.kind !== 'stand' ? [{ x: 0, n: JUMP(ty.kind) ? 'Jump' : 'Start' }, { x: ty.dist, n: 'Finish', left: 1 }] : [{ x: ty.dist, n: 'Finish', left: 1 }]) : [] }); }
+  const M = METRICS[ty.kind].filter(m => ch.some(a => a.r[m[0]] != null));
+  return `<h2>Compare efforts</h2><p class="soft">Lay up to four efforts of the same type over each other${ty.dist ? JUMP(ty.kind) ? ', lined up at the jump' : ', lined up at the start line' : ''}.</p><label class="f" style="max-width:280px">Effort type<select id="ctype" data-c="type">${types.map(t => opt(t.id, t.name, ty.id)).join('')}</select></label>${ch.length ? plots : '<p style="margin-top:20px">Tick efforts below to compare them.</p>'}
+  ${ch.length ? `<h3>Side by side</h3><div class="scroll"><table><thead><tr><th></th>${ch.map(a => `<th class="n"><span class="sw" style="background:${col(a)}"></span>${name(a)}</th>`).join('')}</tr></thead><tbody><tr><td>Gear</td>${ch.map(a => `<td class="n">${gearTxt(a.e)}</td>`).join('')}</tr>${M.map(m => `<tr><td>${m[1]}</td>${ch.map(a => `<td class="n">${fmt(m, a.r[m[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+  <h3>Choose efforts</h3><div class="scroll"><table><tbody>${rows.map(a => `<tr><td><label><input type="checkbox" id="ck${a.e.id}" data-ck="${a.e.id}"${pick.includes(a.e.id) ? ' checked' : pick.length >= 4 ? ' disabled' : ''}>${name(a)}</label></td><td>${a.x.place === 'track' ? 'Track' : 'Trainer'}</td><td>${gearTxt(a.e)}</td><td class="n"><b>${headline(a.x, a.e, a.r)}</b></td></tr>`).join('')}</tbody></table></div>`;
+}
+const HOW = { roll: 'Timed from where speed starts to climb', late: 'Timed from where speed starts to climb', fly: 'Fastest stretch of the distance', stand: 'Timed from standstill', power: 'Hardest stretch of the set length', prog: 'Hardest stretch, split into thirds', free: 'Peaks only' };
+function vSetup() {
+  return `<h2>Setup</h2><h3>Wheel size</h3><p class="soft">Used for gear inches, and to turn cadence into speed. Measure one full turn of the wheel on the floor with your weight on the bike. A 1% error here moves a cadence-based 200 m time by about 0.12 s.</p><label class="f">Wheel circumference (mm)<input id="circ" type="number" value="${cfg.circ}"></label>
+  <h3>Effort types</h3><div class="scroll"><table><tbody>${cfg.types.map(t => `<tr><td>${esc(t.name)}</td><td class="soft">${HOW[t.kind]}</td><td class="n">${t.id === 'other' || S.some(x => x.efforts.some(e => e.type === t.id)) ? '' : `<button class="quiet" data-a="deltype" data-id="${t.id}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:14px"><label class="f">Kind<select id="tkind">${Object.entries(KINDS).map(([k, t]) => opt(k, t)).join('')}</select></label><label class="f">Metres (seconds for trainer)<input id="tq" type="number" inputmode="numeric"></label><button data-a="addtype">Add type</button></div>
+  <h3>Backup</h3><p class="soft">Your sessions live only in this browser on this device. Download a backup now and then, and restore it here to move to another device.${cfg.lastBackup ? ` Last backup: ${day(cfg.lastBackup)}.` : ''}</p>
+  <div class="row mid"><button class="main" data-a="backup">Download backup</button><label class="btn" tabindex="0">Restore backup<input id="restore" type="file" accept=".json" hidden></label><button data-a="csv">Download results as CSV</button></div>`;
+}
+
+/* ---------- wiring ---------- */
+function render() {
+  const a = document.activeElement && document.activeElement.id, h = location.hash.replace(/^#\/?/, '').split('/'), page = h[0] || 'sessions'; charts = [];
+  $('#nav').innerHTML = [['', 'Sessions'], ['progress', 'Progress'], ['compare', 'Compare'], ['setup', 'Setup']].map(([k, t]) => `<a href="#/${k}"${(k || 'sessions') === page || (k === '' && page === 'session') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const sc = [...document.querySelectorAll('.scroll')].map(e => e.scrollLeft);
+  $('#view').innerHTML = page === 'session' ? vSession(h[1]) : page === 'progress' ? vProgress() : page === 'compare' ? vCompare() : page === 'setup' ? vSetup() : vSessions();
+  document.querySelectorAll('.scroll').forEach((e, i) => e.scrollLeft = sc[i] || 0);
+
+  paint(); if (a && document.getElementById(a)) document.getElementById(a).focus({ preventScroll: true });
+}
+const curS = () => S.find(x => x.id === location.hash.split('/')[2]), curE = x => x.efforts.find(e => e.id === ui.sel[x.id]) || x.efforts[0];
+const later = () => setTimeout(render, 0);
+const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+document.addEventListener('change', async ev => {
+  const t = ev.target, d = t.dataset, x = curS(), num = v => v === '' ? null : +v;
+  if (t.id === 'file') { const f = [...t.files]; t.value = ''; await importFiles(f); return; }
+  if (t.id === 'restore') { try { const j = JSON.parse(await t.files[0].text()); if (j.app !== 'track-sprint-log' || !Array.isArray(j.sessions)) throw 0; for (const q of j.sessions) await DB.put(q); cfg = { ...cfg, ...j.cfg, types: [...cfg.types.filter(q => q.id !== 'other' && !j.cfg.types.some(z => z.id === q.id)), ...j.cfg.types] }; await saveCfg(); S = (await DB.all()).sort((p, q) => q.start - p.start); render(); toast(`Restored ${j.sessions.length} session${j.sessions.length === 1 ? '' : 's'}.`); } catch { toast('That file is not a Track Sprint Log backup.'); } return; }
+  if (d.k && x) {
+    if (d.k === 'powerOff') x.powerOff = t.checked;
+    else if (d.k === 'ring' || d.k === 'cog') { const old = x[d.k]; x[d.k] = num(t.value); x.efforts.forEach(e => { if (!e[d.k] || e[d.k] === old) e[d.k] = x[d.k]; }); }
+    else if (d.k === 'signal') { x.signal = t.value; x.threshold = autoThreshold(x, t.value); }
+    else if (d.k === 'place') { x.place = t.value; if (!x.touched) redetect(x, null, defaultSignal(x)); }
+    else x[d.k] = t.value;
+    save(x); if (d.k !== 'summary') later(); return;
+  }
+  if (d.e && x) { const e = curE(x); e[d.e] = ['type', 'note'].includes(d.e) ? t.value : num(t.value); x.touched = true; save(x); if (d.e !== 'note') later(); return; }
+  if (d.p) { ui.prog[d.p] = t.value; later(); return; }
+  if (d.c) { ui.cmp = { type: t.value }; later(); return; }
+  if (d.ck) { const p = ui.cmp.pick; ui.cmp.pick = t.checked ? [...p, d.ck].slice(0, 4) : p.filter(q => q !== d.ck); later(); return; }
+  if (t.id === 'circ') { const v = +t.value; if (v > 1000 && v < 2500) { cfg.circ = v; saveCfg(); toast('Wheel size saved.'); } else { t.value = cfg.circ; toast('Enter a circumference in millimetres, such as 2096.'); } }
+});
+document.addEventListener('click', async ev => {
+  const go = ev.target.closest('[data-go]'); if (go) { ui.sel[go.getAttribute('href').split('/')[2]] = go.dataset.go; return; }
+  const r = ev.target.closest('[data-sel]'); if (r) { ui.sel[curS().id] = r.dataset.sel; render(); return; }
+  const nb = ev.target.closest('[data-nudge]'); if (nb) { const x = curS(), e = curE(x), [k, v] = nb.dataset.nudge.split(','), q = { ...e, [k]: e[k] + +v }; if (q.t1 - q.t0 >= 3 && q.t0 >= 0 && q.t1 <= x.s.t[x.s.t.length - 1]) { e[k] = q[k]; x.touched = true; save(x); render(); } return; }
+  const b = ev.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, x = curS();
+  if (a === 'examples') { const ex = addExamples(); for (const q of ex) await save(q); S = [...S, ...ex].sort((p, q) => q.start - p.start); render(); toast('Example sessions added. Open one, or go to Progress.'); }
+  if (a === 'noexamples') { for (const q of S.filter(q => q.example)) await DB.del(q.id).catch(() => {}); S = S.filter(q => !q.example); render(); toast('Example data removed.'); }
+  if (a === 'del') { const q = S.find(y => y.id === b.dataset.id); if (confirm(`Delete the session from ${day(q.start)}, with its labels and notes?`)) { await DB.del(q.id).catch(() => {}); S = S.filter(y => y !== q); render(); toast('Session deleted.'); } }
+  if (a === 'apply') { x.summary = $('#summary').value; const m = applySummary(x); save(x); render(); toast(m); }
+  if (a === 'redetect') { if (x.touched && !confirm('Finding efforts again replaces the current efforts and their labels. Continue?')) return; const q = redetect(x, +$('#thr').value || null, $('#sig').value); save(x); render(); toast(`${x.efforts.length} effort${x.efforts.length === 1 ? '' : 's'} found${q.tooLong ? `. ${q.tooLong} longer than two minutes left out` : ''}.`); }
+  if (a === 'deleff') { const e = curE(x); x.efforts = x.efforts.filter(q => q !== e); x.touched = true; save(x); render(); toast('Effort removed.'); }
+  if (a === 'addtype') { const kind = $('#tkind').value, q = +$('#tq').value, len = kind === 'power' || kind === 'prog'; if (!(q >= (len ? 5 : 20) && q <= (len ? 90 : 1500))) return toast(len ? 'Enter a length from 5 to 90 seconds.' : 'Enter a distance from 20 to 1500 m.'); const t = mkType(kind, q); if (cfg.types.some(z => z.id === t.id)) return toast(`${t.name} is already in the list.`); cfg.types = [...cfg.types.slice(0, -1), t, cfg.types[cfg.types.length - 1]]; saveCfg(); render(); toast(`${t.name} added.`); }
+  if (a === 'deltype') { cfg.types = cfg.types.filter(t => t.id !== b.dataset.id); saveCfg(); render(); }
+  if (a === 'backup') { cfg.lastBackup = Date.now(); await saveCfg(); dl(`track-sprint-log-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'track-sprint-log', v: 1, cfg, sessions: S }), 'application/json'); render(); }
+  if (a === 'csv') { const K = ['time', 'est', 'half1', 'half2', 't40', 'gain', 'tpeak', 'vin', 'vpeak', 'vout', 'peakAt', 'fade', 'vmax', 'cmax', 'pmax', 'avgp', 'ttp', 'pw1', 'pw3', 'build', 'cavg', 'p5', 'p10', 'p15', 'p30', 'torque'], q = v => { v = String(v ?? ''); if (/^[=+@-]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+    dl('sprint-results.csv', [['date', 'where', 'effort', 'type', 'chainring', 'cog', 'official_time', ...K, 'note'], ...everyEffort().map(({ x, e, i }) => { const r = res(x, e); return [new Date(x.start).toLocaleDateString('sv'), x.place, i + 1, typeOf(e).name, e.ring, e.cog, e.official, ...K.map(k => r[k] == null ? '' : +r[k].toFixed(3)), e.note]; })].map(l => l.map(q).join(',')).join('\n'), 'text/csv'); }
+});
+document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('label.btn')) { ev.preventDefault(); ev.target.querySelector('input').click(); } });
+for (const k of ['dragover', 'dragleave', 'drop']) document.addEventListener(k, ev => { if (![...(ev.dataTransfer?.types || [])].includes('Files')) return; ev.preventDefault(); const z = $('#drop'); if (z) z.classList.toggle('over', k === 'dragover'); if (k === 'drop') importFiles([...ev.dataTransfer.files]); });
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+(async () => { try { S = (await DB.all()).sort((a, b) => b.start - a.start); const old = await DB.get('cfg') || {}; cfg = { ...cfg, ...old, v: 2, types: old.v === 2 ? old.types : cfg.types };
+  if (old.v !== 2) { const used = [...(old.types || []), ...V1_TYPES].filter((t, i, a) => a.findIndex(z => z.id === t.id) === i && !DEFAULT_TYPES.some(z => z.id === t.id) && S.some(x => x.efforts.some(e => e.type === t.id))); cfg.types = [...DEFAULT_TYPES.slice(0, -1), ...used, DEFAULT_TYPES[DEFAULT_TYPES.length - 1]]; } } catch { toast('This browser is blocking storage, so sessions will not be kept after you close the page.'); } render(); })();
+</script>
+</body></html>
